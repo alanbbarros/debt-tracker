@@ -1,0 +1,21 @@
+<section class="timeline card">
+  <header>
+    <h2>Timeline de caixa</h2>
+    <span class="badge badge--warning">Pontos críticos destacados</span>
+  </header>
+
+  <ul>
+    @for (event of events; track event.title + event.date) {
+      <li [ngClass]="{ critical: event.critical }">
+        <div>
+          <small>{{ event.date }}</small>
+          <p>{{ event.title }}</p>
+        </div>
+        <div class="values">
+          <strong [ngClass]="event.category">{{ event.amount | currency: 'BRL' }}</strong>
+          <small>Saldo proj.: {{ event.projectedBalance | currency: 'BRL' }}</small>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

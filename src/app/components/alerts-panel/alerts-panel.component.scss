@@ -1,0 +1,48 @@
+.alerts {
+  padding: 1rem;
+
+  h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  li {
+    border-radius: 12px;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+
+    h3 {
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    &.danger {
+      border-color: #fda29b;
+      background: #fef3f2;
+    }
+
+    &.warning {
+      border-color: #fec84b;
+      background: #fffaeb;
+    }
+
+    &.info {
+      border-color: #a4bcfd;
+      background: #eef4ff;
+    }
+  }
+}

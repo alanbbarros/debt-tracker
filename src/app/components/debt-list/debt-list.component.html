@@ -1,0 +1,26 @@
+<section class="card debts">
+  <header>
+    <h2>Detalhamento das dívidas</h2>
+    <a href="#">Ver histórico completo</a>
+  </header>
+
+  <ul>
+    @for (debt of debts; track debt.name) {
+      <li>
+        <div>
+          <h3>{{ debt.name }}</h3>
+          <small>
+            {{ debt.installmentsLeft }} parcelas restantes · Próx. vencimento {{ debt.nextDueDate }}
+          </small>
+        </div>
+
+        <div class="debt-meta">
+          <strong>{{ debt.remainingValue | currency: 'BRL' }}</strong>
+          <span class="badge" [ngClass]="debt.interestType === 'com_juros' ? 'badge--danger' : 'badge--success'">
+            {{ debt.interestType === 'com_juros' ? 'Com juros' : 'Sem juros' }}
+          </span>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

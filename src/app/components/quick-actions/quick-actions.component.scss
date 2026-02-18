@@ -1,0 +1,23 @@
+.actions-card {
+  padding: 1rem;
+
+  h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .actions-grid {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  button {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    background: var(--surface-secondary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

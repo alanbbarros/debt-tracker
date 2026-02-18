@@ -1,0 +1,62 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-secondary: #f9fafc;
+  --text: #121826;
+  --muted: #667085;
+  --primary: #335cff;
+  --primary-soft: #e9eeff;
+  --success: #12b76a;
+  --danger: #f04438;
+  --warning: #f79009;
+  --border: #e4e7ec;
+  --shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 20%);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge--danger {
+  color: var(--danger);
+  background: #fee4e2;
+}
+
+.badge--warning {
+  color: var(--warning);
+  background: #fff1da;
+}
+
+.badge--success {
+  color: var(--success);
+  background: #dcfae6;
+}
