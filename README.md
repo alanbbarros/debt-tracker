@@ -1,34 +1,47 @@
-# Debt Payoff & Cash Forecast App
+# Personal Financial Organizer (Frontend V1)
 
-Aplicação Angular para projetar fluxo de caixa futuro e acelerar a quitação de dívidas com visibilidade completa de entradas, saídas e momentos críticos.
+Frontend Angular 18 para gestão de orçamento pessoal com foco em:
+
+- Teto por categoria
+- Calendário mensal com projeção diária (conservador x planejado)
+- Lançamento rápido de gastos/entradas
+- Recorrências e compras parceladas
+- Visão anual e backup local em JSON
 
 ## Stack
+
 - Angular 18 (standalone components)
-- TypeScript + SCSS
-- Arquitetura componentizada para dashboard financeiro
+- Signals + serviços de domínio (`budget`, `transactions`, `projection`, `alerts`)
+- SCSS com design tokens
+- Persistência local (`localStorage`)
 
-## Estrutura da UI inicial
-- **Header:** resumo da proposta e ações rápidas de cadastro
-- **KPIs:** saldo atual, saldo mínimo projetado, total devido e data de quitação
-- **Timeline de caixa:** entradas/saídas por data com saldo acumulado
-- **Comprometimento mensal:** visão 1..31 por mês
-- **Dívidas:** valor restante, parcelas e tipo de juros
-- **Alertas de risco:** compromissos críticos e limites de caixa
-- **Indicador de disponível:** gasto seguro até próximo salário e no mês
+## Rotas principais
 
-## Como executar
+- `/onboarding`
+- `/dashboard/:month`
+- `/transactions`
+- `/categories`
+- `/reports/year/:year`
+- `/settings/data`
+
+## Estrutura de código
+
+- `src/app/core/models`: contratos de domínio e export/import
+- `src/app/core/data-access`: repositório de estado local
+- `src/app/core/stores`: regras de negócio e projeção
+- `src/app/features`: páginas de produto
+- `src/app/shared/components/month-calendar`: calendário mensal customizado
+
+## Execução
+
 ```bash
 npm install
 npm run start
 ```
 
-## Como validar
+## Validação
+
 ```bash
 npm run build
 npm run test
 ```
-
-## Artefatos de produto
-- Requisitos funcionais: `docs/product-requirements.md`
-- Modelo de domínio e regras de cálculo: `docs/domain-model.md`
-- Plano de implementação incremental: `docs/implementation-plan.md`

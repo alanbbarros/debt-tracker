@@ -1,5 +1,6 @@
 {
   "recommendations": [
-    "Angular.ng-template"
+    "Angular.ng-template",
+    "openai.chatgpt"
   ]
 }

@@ -1,0 +1,120 @@
+<main class="dashboard-shell">
+  <header class="dashboard-header card">
+    <div>
+      <p class="eyebrow">Visao mensal</p>
+      <h1>{{ monthLabel() }}</h1>
+      <small>Projecao conservadora e planejada para o ciclo mensal.</small>
+    </div>
+
+    <div class="header-actions">
+      <div class="month-switch" role="group" aria-label="Navegacao mensal">
+        <button type="button" class="icon-button secondary" (click)="goToPreviousMonth()" aria-label="Mes anterior">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <span>{{ monthLabel() }}</span>
+        <button type="button" class="icon-button secondary" (click)="goToNextMonth()" aria-label="Proximo mes">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" (click)="toggleQuickAdd()">+ Quick add</button>
+    </div>
+  </header>
+
+  @if (quickAddOpen) {
+    <section class="card quick-add">
+      <h2>Lancamento rapido</h2>
+      <div class="fields">
+        <select [(ngModel)]="quickAdd.type">
+          <option value="expense">Saida</option>
+          <option value="income">Entrada</option>
+        </select>
+        <input type="date" [(ngModel)]="quickAdd.date" />
+        <input type="number" [(ngModel)]="quickAdd.amount" min="0" step="0.01" placeholder="Valor" />
+        <select [(ngModel)]="quickAdd.categoryId" [disabled]="quickAdd.type === 'income'">
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+        <input type="text" [(ngModel)]="quickAdd.description" placeholder="Descricao (opcional)" />
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" (click)="toggleQuickAdd()">Cancelar</button>
+        <button type="button" (click)="submitQuickAdd()">Salvar</button>
+      </div>
+    </section>
+  }
+
+  <section class="kpi-grid">
+    <article class="card kpi">
+      <p>Receita planejada</p>
+      <strong>{{ kpis().plannedIncome | currency: 'BRL' }}</strong>
+    </article>
+    <article class="card kpi">
+      <p>Tetos de categoria</p>
+      <strong>{{ kpis().plannedCategoryTotal | currency: 'BRL' }}</strong>
+    </article>
+    <article class="card kpi">
+      <p>Gasto registrado</p>
+      <strong>{{ kpis().spentAmount | currency: 'BRL' }}</strong>
+    </article>
+    <article class="card kpi">
+      <p>Disponivel atual</p>
+      <strong>{{ kpis().availableNow | currency: 'BRL' }}</strong>
+      <small>{{ kpis().committedPercent | number: '1.0-0' }}% comprometido</small>
+    </article>
+  </section>
+
+  <section class="content-grid">
+    <div class="main-column">
+      <app-month-calendar [monthId]="monthId()" [projections]="projections()" [events]="calendarEvents()"></app-month-calendar>
+
+      <section class="card categories-card">
+        <header>
+          <h2>Comprometimento por categoria</h2>
+          <a routerLink="/categories">Gerenciar categorias</a>
+        </header>
+
+        <ul>
+          @for (category of categories(); track category.id) {
+            <li>
+              <div class="category-meta">
+                <strong>{{ category.name }}</strong>
+                <span>{{ category.spentAmount | currency: 'BRL' }} / {{ category.limitAmount | currency: 'BRL' }}</span>
+              </div>
+              <div class="progress">
+                <span [style.width.%]="category.committedPercent"></span>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <aside class="side-column">
+      <section class="card alerts-card">
+        <header>
+          <h2>Alertas</h2>
+        </header>
+        <ul>
+          @for (alert of alerts(); track alert.id) {
+            <li [class]="alert.severity">{{ alert.message }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="card month-status">
+        <h2>Fechamento do mes</h2>
+        <p>Status: <strong>{{ monthSummary().status === 'open' ? 'Aberto' : 'Fechado' }}</strong></p>
+        <p>Saldo projetado final: <strong>{{ monthSummary().projectedEndBalance | currency: 'BRL' }}</strong></p>
+        <button type="button" (click)="closeCurrentMonth()" [disabled]="monthSummary().status === 'closed'">
+          Fechar mes e transferir sobra
+        </button>
+      </section>
+    </aside>
+  </section>
+</main>

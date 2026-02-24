@@ -1,0 +1,102 @@
+.settings-shell {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.header-card,
+.actions-card,
+.feedback {
+  padding: 1rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.45rem;
+}
+
+.header-card p {
+  color: var(--muted);
+}
+
+.actions-card {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+article {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-secondary);
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+article p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.upload input {
+  display: none;
+}
+
+button {
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+}
+
+article.danger {
+  border-color: color-mix(in srgb, var(--danger) 38%, white);
+}
+
+.danger-button {
+  border-color: color-mix(in srgb, var(--danger) 35%, white);
+  color: var(--danger);
+}
+
+.feedback {
+  border-color: var(--border);
+}
+
+.feedback--success {
+  border-color: color-mix(in srgb, var(--success) 45%, white);
+  background: color-mix(in srgb, var(--success) 12%, white);
+}
+
+.feedback--error {
+  border-color: color-mix(in srgb, var(--danger) 45%, white);
+  background: color-mix(in srgb, var(--danger) 12%, white);
+}
+
+@media (max-width: 1000px) {
+  .actions-card {
+    grid-template-columns: 1fr;
+  }
+}

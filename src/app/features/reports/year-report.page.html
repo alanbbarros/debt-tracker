@@ -1,0 +1,71 @@
+<main class="reports-shell">
+  <section class="card header-card">
+    <div>
+      <p class="eyebrow">Visão anual</p>
+      <h1>{{ year() }}</h1>
+      <small>Mapa mensal e tendência de saldo projetado.</small>
+    </div>
+    <div class="actions">
+      <button type="button" class="secondary" (click)="previousYear()">Ano anterior</button>
+      <button type="button" class="secondary" (click)="nextYear()">Próximo ano</button>
+    </div>
+  </section>
+
+  <section class="summary-grid">
+    <article class="card summary-item">
+      <p>Receita anual</p>
+      <strong>{{ totals().income | currency: 'BRL' }}</strong>
+    </article>
+    <article class="card summary-item">
+      <p>Orçamento planejado</p>
+      <strong>{{ totals().planned | currency: 'BRL' }}</strong>
+    </article>
+    <article class="card summary-item">
+      <p>Gasto registrado</p>
+      <strong>{{ totals().spent | currency: 'BRL' }}</strong>
+    </article>
+    <article class="card summary-item">
+      <p>Saldo projetado acumulado</p>
+      <strong>{{ totals().projectedEnd | currency: 'BRL' }}</strong>
+    </article>
+  </section>
+
+  <section class="card map-card">
+    <header>
+      <h2>Mapa mensal</h2>
+    </header>
+
+    <div class="map-grid">
+      @for (row of rows(); track row.monthId) {
+        <article class="month-box">
+          <h3>{{ row.label }}</h3>
+          <p>Receita: {{ row.income | currency: 'BRL' }}</p>
+          <p>Planejado: {{ row.planned | currency: 'BRL' }}</p>
+          <p>Gasto: {{ row.spent | currency: 'BRL' }}</p>
+          <strong>{{ row.projectedEnd | currency: 'BRL' }}</strong>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="card trend-card">
+    <header>
+      <h2>Tendência de saldo projetado por mês</h2>
+    </header>
+
+    <div class="bars">
+      @for (row of rows(); track row.monthId) {
+        <div class="bar-row">
+          <small>{{ row.label }}</small>
+          <div class="bar-track">
+            <span
+              [class.negative]="row.projectedEnd < 0"
+              [style.width.%]="(abs(row.projectedEnd) / maxProjection()) * 100"
+            ></span>
+          </div>
+          <strong>{{ row.projectedEnd | currency: 'BRL' }}</strong>
+        </div>
+      }
+    </div>
+  </section>
+</main>

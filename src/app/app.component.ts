@@ -1,32 +1,39 @@
-import { Component } from '@angular/core';
-import { HeaderComponent } from './components/header/header.component';
-import { KpiCardComponent } from './components/kpi-card/kpi-card.component';
-import { TimelineListComponent } from './components/timeline-list/timeline-list.component';
-import { MonthlyOverviewComponent } from './components/monthly-overview/monthly-overview.component';
-import { DebtListComponent } from './components/debt-list/debt-list.component';
-import { AlertsPanelComponent } from './components/alerts-panel/alerts-panel.component';
-import { QuickActionsComponent } from './components/quick-actions/quick-actions.component';
-import { alerts, debts, events, kpis, monthSnapshots } from './data/dashboard.mock';
+import { CommonModule } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { getCurrentMonthId } from './core/utils/date.utils';
+import { BudgetStore } from './core/stores/budget.store';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    HeaderComponent,
-    KpiCardComponent,
-    TimelineListComponent,
-    MonthlyOverviewComponent,
-    DebtListComponent,
-    AlertsPanelComponent,
-    QuickActionsComponent
-  ],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  protected readonly kpis = kpis;
-  protected readonly events = events;
-  protected readonly monthSnapshots = monthSnapshots;
-  protected readonly debts = debts;
-  protected readonly alerts = alerts;
+  private readonly budgetStore = inject(BudgetStore);
+  private readonly router = inject(Router);
+  protected readonly sidebarCollapsed = signal(false);
+
+  protected readonly quickDashboardRoute = computed(() => {
+    const monthId = this.budgetStore.getPreferredMonthId(getCurrentMonthId());
+    return `/dashboard/${monthId}`;
+  });
+  protected readonly yearReportRoute = `/reports/year/${new Date().getFullYear()}`;
+  protected readonly navItems = computed(() => [
+    { label: 'Dashboard', icon: 'dashboard', route: this.quickDashboardRoute() },
+    { label: 'Lancamentos', icon: 'transactions', route: '/transactions' },
+    { label: 'Categorias', icon: 'categories', route: '/categories' },
+    { label: 'Relatorios', icon: 'reports', route: this.yearReportRoute },
+    { label: 'Dados', icon: 'settings', route: '/settings/data' }
+  ]);
+
+  protected navigateToCurrentDashboard(): void {
+    this.router.navigateByUrl(this.quickDashboardRoute());
+  }
+
+  protected toggleSidebar(): void {
+    this.sidebarCollapsed.update((value) => !value);
+  }
 }
