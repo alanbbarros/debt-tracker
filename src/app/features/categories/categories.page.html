@@ -1,0 +1,96 @@
+<main class="categories-shell">
+  <section class="card page-header">
+    <div>
+      <p class="eyebrow">Estrutura do orçamento</p>
+      <h1>Categorias</h1>
+      <small>{{ monthLabel() }}</small>
+    </div>
+    <label>
+      Mês
+      <input type="month" [ngModel]="selectedMonth()" (ngModelChange)="onMonthChange($event)" />
+    </label>
+  </section>
+
+  <section class="card add-card">
+    <h2>Nova categoria</h2>
+    <div class="form-grid">
+      <input type="text" [(ngModel)]="newCategory.name" placeholder="Nome da categoria" />
+      <select [(ngModel)]="newCategory.type">
+        @for (type of categoryTypes; track type) {
+          <option [value]="type">{{ type }}</option>
+        }
+      </select>
+      <input type="number" [(ngModel)]="newCategory.limitAmount" min="0" step="0.01" placeholder="Teto mensal" />
+      <button type="button" (click)="addCategory()">Adicionar</button>
+    </div>
+    <p class="helper">
+      Alocado: {{ month().plannedCategoryTotal | currency: 'BRL' }} | Receita + saldo:
+      {{ month().plannedIncome + month().carryoverFromPreviousMonth | currency: 'BRL' }}
+    </p>
+  </section>
+
+  @if (month().plannedCategoryTotal > month().plannedIncome + month().carryoverFromPreviousMonth) {
+    <section class="card warning-card">
+      <p>
+        Orçamento acima da receita planejada. O sistema permite continuar, mas recomenda reduzir limites ou aumentar entradas.
+      </p>
+    </section>
+  }
+
+  @if (errorMessage) {
+    <section class="card warning-card">
+      <p>{{ errorMessage }}</p>
+    </section>
+  }
+
+  <section class="card list-card">
+    <header>
+      <h2>Categorias do mês</h2>
+      <p>{{ categories().length }} itens</p>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Tipo</th>
+          <th>Limite</th>
+          <th>Comprometido</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories(); track category.id) {
+          <tr>
+            <td>
+              <input #nameInput type="text" [ngModel]="category.name" />
+            </td>
+            <td>
+              <select #typeInput [ngModel]="category.type">
+                @for (type of categoryTypes; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              <input #limitInput type="number" [ngModel]="category.limitAmount" min="0" step="0.01" />
+            </td>
+            <td>
+              {{ category.committedPercent | number: '1.0-0' }}%
+            </td>
+            <td class="actions">
+              <button
+                type="button"
+                class="secondary"
+                (click)="saveCategory(category.id, nameInput.value, typeInput.value, +limitInput.value)"
+              >
+                Salvar
+              </button>
+              <button type="button" class="danger" (click)="removeCategory(category.id)">Remover</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</main>

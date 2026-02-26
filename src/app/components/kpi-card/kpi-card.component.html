@@ -1,0 +1,8 @@
+<article class="kpi card">
+  <p>{{ data.label }}</p>
+  <h3>{{ data.value }}</h3>
+  <div class="kpi-foot">
+    <span [class]="'dot ' + (data.trend || 'neutral')"></span>
+    <small>{{ data.helper }}</small>
+  </div>
+</article>

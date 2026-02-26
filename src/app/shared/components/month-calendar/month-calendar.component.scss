@@ -1,0 +1,201 @@
+.calendar {
+  padding: 1rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 96% -10%, color-mix(in srgb, var(--primary) 10%, white), transparent 35%),
+    var(--surface);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+h2 {
+  font-size: 1.02rem;
+}
+
+p {
+  color: var(--muted);
+  font-size: 0.83rem;
+  margin-top: 0.2rem;
+}
+
+.legend {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.73rem;
+  color: var(--text-soft);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot--conservative {
+  background: var(--primary);
+}
+
+.dot--planned {
+  background: var(--accent-1);
+}
+
+.dot--risk {
+  background: var(--danger);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.weekdays span {
+  text-align: right;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.day {
+  min-height: 124px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.5rem;
+  background: linear-gradient(180deg, var(--surface-secondary), #fff);
+  transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+
+.day:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, white);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(10, 25, 15, 0.08);
+}
+
+.day--empty {
+  background: transparent;
+  border: 1px dashed var(--border);
+  box-shadow: none;
+}
+
+.day--critical {
+  border-color: color-mix(in srgb, var(--danger) 65%, white);
+  background: color-mix(in srgb, var(--danger) 8%, white);
+}
+
+.day header {
+  margin-bottom: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day header strong {
+  font-size: 0.9rem;
+}
+
+.day header small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.balances {
+  display: grid;
+  gap: 0.13rem;
+  margin-bottom: 0.35rem;
+}
+
+.balances p {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.balances p span {
+  width: 15px;
+  height: 15px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+  font-size: 0.66rem;
+  padding: 0.18rem 0.25rem;
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+li span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+li strong {
+  font-size: 0.66rem;
+}
+
+li.income strong {
+  color: var(--success);
+}
+
+li.expense strong {
+  color: var(--danger);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .weekdays {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

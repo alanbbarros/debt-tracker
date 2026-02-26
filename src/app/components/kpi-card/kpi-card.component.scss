@@ -1,0 +1,42 @@
+.kpi {
+  padding: 1rem;
+
+  p {
+    color: var(--muted);
+    font-size: 0.83rem;
+    margin-bottom: 0.6rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .kpi-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    small {
+      color: var(--muted);
+    }
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+
+    &.up {
+      background: var(--success);
+    }
+
+    &.down {
+      background: var(--danger);
+    }
+
+    &.neutral {
+      background: var(--warning);
+    }
+  }
+}

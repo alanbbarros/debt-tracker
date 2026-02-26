@@ -1,0 +1,272 @@
+.dashboard-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 1.55rem;
+}
+
+.dashboard-header small {
+  color: var(--muted);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.month-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.4rem;
+  background: var(--surface-secondary);
+}
+
+.month-switch span {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  min-width: 118px;
+  text-align: center;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.quick-add {
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quick-add .fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.quick-add .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.kpi-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kpi {
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.kpi p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.kpi strong {
+  font-size: 1.25rem;
+}
+
+.kpi small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.8rem;
+}
+
+.main-column,
+.side-column {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.categories-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.categories-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.categories-card a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.categories-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.category-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.category-meta span {
+  color: var(--muted);
+}
+
+.progress {
+  margin-top: 0.3rem;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+.alerts-card,
+.month-status {
+  padding: 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.alerts-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.alerts-card li {
+  padding: 0.55rem 0.65rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+}
+
+.alerts-card li.info {
+  border-color: color-mix(in srgb, var(--primary) 40%, white);
+  background: color-mix(in srgb, var(--primary) 11%, white);
+}
+
+.alerts-card li.warning {
+  border-color: color-mix(in srgb, var(--warning) 55%, white);
+  background: color-mix(in srgb, var(--warning) 14%, white);
+}
+
+.alerts-card li.danger {
+  border-color: color-mix(in srgb, var(--danger) 55%, white);
+  background: color-mix(in srgb, var(--danger) 12%, white);
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  font: inherit;
+  background: var(--primary);
+  color: #fff;
+}
+
+button.secondary {
+  background: var(--surface-secondary);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  background: var(--surface);
+  font: inherit;
+}
+
+@media (max-width: 1200px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-add .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .dashboard-header {
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .month-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

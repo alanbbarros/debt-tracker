@@ -1,0 +1,27 @@
+<section class="card monthly">
+  <header>
+    <h2>Comprometimento mensal (1..31)</h2>
+    <p>Evolução esperada dos próximos meses</p>
+  </header>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mês</th>
+        <th>Entradas</th>
+        <th>Obrigações</th>
+        <th>Saldo livre</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (snapshot of snapshots; track snapshot.month) {
+        <tr>
+          <td>{{ snapshot.month }}</td>
+          <td>{{ snapshot.income | currency: 'BRL' }}</td>
+          <td>{{ snapshot.obligations | currency: 'BRL' }}</td>
+          <td class="free">{{ snapshot.freeBalance | currency: 'BRL' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

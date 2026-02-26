@@ -1,0 +1,14 @@
+<section class="card alerts">
+  <header>
+    <h2>Alertas de risco</h2>
+  </header>
+
+  <ul>
+    @for (alert of alerts; track alert.title) {
+      <li [ngClass]="alert.severity">
+        <h3>{{ alert.title }}</h3>
+        <p>{{ alert.description }}</p>
+      </li>
+    }
+  </ul>
+</section>

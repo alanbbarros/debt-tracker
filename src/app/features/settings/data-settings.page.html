@@ -1,0 +1,38 @@
+<main class="settings-shell">
+  <section class="card header-card">
+    <p class="eyebrow">Configurações</p>
+    <h1>Backup e dados locais</h1>
+    <p>
+      Nesta fase, os dados ficam em <code>localStorage</code>. Use export/import JSON para backup.
+    </p>
+  </section>
+
+  <section class="card actions-card">
+    <article>
+      <h2>Exportar backup</h2>
+      <p>Gera um arquivo JSON com meses, categorias e transações.</p>
+      <button type="button" (click)="exportData()">Exportar</button>
+    </article>
+
+    <article>
+      <h2>Importar backup</h2>
+      <p>Restaura os dados a partir de um arquivo JSON válido da versão atual.</p>
+      <label class="upload">
+        Selecionar arquivo
+        <input type="file" accept="application/json" (change)="importData($event)" />
+      </label>
+    </article>
+
+    <article class="danger">
+      <h2>Limpar dados locais</h2>
+      <p>Remove permanentemente todo o estado salvo neste navegador.</p>
+      <button type="button" class="danger-button" (click)="clearAll()">Limpar tudo</button>
+    </article>
+  </section>
+
+  @if (message) {
+    <section class="card feedback" [class.feedback--success]="messageType === 'success'" [class.feedback--error]="messageType === 'error'">
+      {{ message }}
+    </section>
+  }
+</main>

@@ -1,0 +1,142 @@
+<main class="onboarding-shell">
+  <section class="card onboarding-card">
+    <header>
+      <p class="eyebrow">Setup inicial</p>
+      <h1>Organizador Financeiro Pessoal</h1>
+      <p>Passo {{ step }} de 5</p>
+    </header>
+
+    <div class="steps">
+      @for (value of [1, 2, 3, 4, 5]; track value) {
+        <span class="step-pill" [class.step-pill--active]="value === step">{{ value }}</span>
+      }
+    </div>
+
+    @if (step === 1) {
+      <section class="content">
+        <h2>1. Perfil mensal</h2>
+        <label>
+          Mês base
+          <input type="month" [(ngModel)]="monthId" />
+        </label>
+
+        <label>
+          Saldo disponível no início do mês
+          <input type="number" [(ngModel)]="carryoverFromPreviousMonth" min="0" step="0.01" />
+        </label>
+      </section>
+    }
+
+    @if (step === 2) {
+      <section class="content">
+        <h2>2. Entradas de dinheiro</h2>
+        <p>Cadastre salário e outras entradas previstas para o mês.</p>
+
+        <div class="list">
+          @for (income of incomes; track $index) {
+            <article class="row">
+              <input type="text" [(ngModel)]="income.label" placeholder="Descrição da receita" />
+              <input type="number" [(ngModel)]="income.amount" placeholder="Valor" min="0" step="0.01" />
+              <input type="number" [(ngModel)]="income.day" min="1" max="31" placeholder="Dia" />
+              <button type="button" class="ghost" (click)="removeIncome($index)">Remover</button>
+            </article>
+          }
+        </div>
+
+        <div class="actions-inline">
+          <button type="button" class="secondary" (click)="addIncome()">+ Adicionar receita</button>
+          <strong>Total previsto: {{ incomeTotal | currency: 'BRL' }}</strong>
+        </div>
+      </section>
+    }
+
+    @if (step === 3) {
+      <section class="content">
+        <h2>3. Categorias e tetos</h2>
+        <p>Defina quanto quer alocar por categoria no mês.</p>
+
+        <div class="list">
+          @for (category of categories; track $index) {
+            <article class="row">
+              <input type="text" [(ngModel)]="category.name" placeholder="Nome da categoria" />
+              <select [(ngModel)]="category.type">
+                @for (type of categoryTypes; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+              <input type="number" [(ngModel)]="category.limitAmount" min="0" step="0.01" placeholder="Teto mensal" />
+              <button type="button" class="ghost" (click)="removeCategory($index)">Remover</button>
+            </article>
+          }
+        </div>
+
+        <div class="actions-inline">
+          <button type="button" class="secondary" (click)="addCategory()">+ Adicionar categoria</button>
+          <strong>Total alocado: {{ categoryTotal | currency: 'BRL' }}</strong>
+        </div>
+      </section>
+    }
+
+    @if (step === 4) {
+      <section class="content">
+        <h2>4. Gastos fixos recorrentes</h2>
+        <p>Cadastre contas recorrentes para preencher automaticamente o mês.</p>
+
+        <div class="list">
+          @for (fixedExpense of fixedExpenses; track $index) {
+            <article class="row">
+              <input type="text" [(ngModel)]="fixedExpense.label" placeholder="Ex.: Aluguel" />
+              <input type="number" [(ngModel)]="fixedExpense.amount" min="0" step="0.01" placeholder="Valor" />
+              <input type="number" [(ngModel)]="fixedExpense.day" min="1" max="31" placeholder="Dia" />
+              <select [(ngModel)]="fixedExpense.categoryName">
+                @for (category of categories; track category.name) {
+                  <option [value]="category.name">{{ category.name }}</option>
+                }
+              </select>
+              <button type="button" class="ghost" (click)="removeFixedExpense($index)">Remover</button>
+            </article>
+          }
+        </div>
+
+        <button type="button" class="secondary" (click)="addFixedExpense()">+ Adicionar gasto fixo</button>
+      </section>
+    }
+
+    @if (step === 5) {
+      <section class="content review">
+        <h2>5. Revisão</h2>
+        <dl>
+          <div>
+            <dt>Mês</dt>
+            <dd>{{ monthId }}</dd>
+          </div>
+          <div>
+            <dt>Saldo inicial</dt>
+            <dd>{{ carryoverFromPreviousMonth | currency: 'BRL' }}</dd>
+          </div>
+          <div>
+            <dt>Entradas</dt>
+            <dd>{{ incomeTotal | currency: 'BRL' }}</dd>
+          </div>
+          <div>
+            <dt>Alocação em categorias</dt>
+            <dd>{{ categoryTotal | currency: 'BRL' }}</dd>
+          </div>
+          <div>
+            <dt>Gastos fixos cadastrados</dt>
+            <dd>{{ fixedExpenses.length }}</dd>
+          </div>
+        </dl>
+      </section>
+    }
+
+    <footer>
+      <button type="button" class="secondary" (click)="previousStep()" [disabled]="step === 1">Voltar</button>
+      @if (step < 5) {
+        <button type="button" (click)="nextStep()">Próximo</button>
+      } @else {
+        <button type="button" (click)="finishSetup()">Concluir setup</button>
+      }
+    </footer>
+  </section>
+</main>

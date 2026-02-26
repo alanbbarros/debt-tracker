@@ -1,0 +1,47 @@
+<section class="calendar card">
+  <header class="calendar-header">
+    <div>
+      <h2>Calendario mensal</h2>
+      <p>Saldo diario em dois cenarios: conservador e planejado.</p>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot dot--conservative"></i> Conservador</span>
+      <span><i class="dot dot--planned"></i> Planejado</span>
+      <span><i class="dot dot--risk"></i> Risco alto</span>
+    </div>
+  </header>
+
+  <div class="weekdays">
+    @for (weekday of weekdays; track weekday) {
+      <span>{{ weekday }}</span>
+    }
+  </div>
+
+  <div class="grid">
+    @for (cell of cells; track $index) {
+      <article class="day" [class.day--empty]="!cell" [class.day--critical]="cell?.projection?.riskLevel === 'high'">
+        @if (cell) {
+          <header>
+            <strong>{{ cell.dayNumber }}</strong>
+            <small>{{ cell.projection?.eventsTotal | currency: 'BRL' }}</small>
+          </header>
+
+          <div class="balances">
+            <p><span>C</span>{{ cell.projection?.conservativeBalance | currency: 'BRL' }}</p>
+            <p><span>P</span>{{ cell.projection?.plannedBalance | currency: 'BRL' }}</p>
+          </div>
+
+          <ul>
+            @for (event of cell.events; track event.id) {
+              <li [class.income]="event.type === 'income'" [class.expense]="event.type === 'expense'">
+                <span>{{ event.title }}</span>
+                <strong>{{ event.amount | currency: 'BRL' }}</strong>
+              </li>
+            }
+          </ul>
+        }
+      </article>
+    }
+  </div>
+</section>

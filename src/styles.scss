@@ -1,0 +1,55 @@
+:root {
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --surface-secondary: #f7f9f4;
+  --text: #1a201b;
+  --text-soft: #4b564d;
+  --muted: #69766c;
+  --primary: #006b4f;
+  --primary-soft: #dcf6ec;
+  --accent-1: #f47f4c;
+  --accent-2: #f2c04f;
+  --success: #16843f;
+  --danger: #cf3a2b;
+  --warning: #b97b00;
+  --border: #d9dfd6;
+  --shadow: 0 8px 24px rgba(15, 25, 17, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 0, rgba(0, 107, 79, 0.09), transparent 40%),
+    radial-gradient(circle at 100% 10%, rgba(244, 127, 76, 0.12), transparent 45%),
+    var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

@@ -1,0 +1,148 @@
+.reports-shell {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.header-card,
+.map-card,
+.trend-card {
+  padding: 1rem;
+}
+
+.header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 1.45rem;
+}
+
+.header-card small {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.summary-item {
+  padding: 0.85rem;
+}
+
+.summary-item p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.summary-item strong {
+  font-size: 1.1rem;
+}
+
+.map-grid {
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.month-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-secondary);
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.month-box h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.month-box p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.month-box strong {
+  font-size: 0.88rem;
+}
+
+.bars {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bar-track {
+  height: 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-secondary);
+  overflow: hidden;
+}
+
+.bar-track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+.bar-track span.negative {
+  background: linear-gradient(90deg, var(--danger), #ff9f96);
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-secondary);
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+@media (max-width: 1100px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

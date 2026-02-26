@@ -1,0 +1,54 @@
+.debts {
+  padding: 1rem;
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+
+    h2 {
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  li {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  small {
+    color: var(--muted);
+  }
+
+  .debt-meta {
+    text-align: right;
+    display: grid;
+    gap: 0.4rem;
+    justify-items: end;
+  }
+}

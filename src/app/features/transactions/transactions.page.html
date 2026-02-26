@@ -1,0 +1,140 @@
+<main class="transactions-shell">
+  <section class="card page-header">
+    <div>
+      <p class="eyebrow">Operação diária</p>
+      <h1>Lançamentos</h1>
+      <small>{{ monthLabel() }}</small>
+    </div>
+
+    <label>
+      Mês
+      <input type="month" [ngModel]="selectedMonth()" (ngModelChange)="onMonthChange($event)" />
+    </label>
+  </section>
+
+  <section class="card entry-card">
+    <header>
+      <h2>Novo lançamento</h2>
+      <div class="mode-switch">
+        <button type="button" [class.active]="mode === 'single'" (click)="mode = 'single'">Único</button>
+        <button type="button" [class.active]="mode === 'recurring'" (click)="mode = 'recurring'">Recorrente</button>
+        <button type="button" [class.active]="mode === 'installment'" (click)="mode = 'installment'">Parcelado</button>
+      </div>
+    </header>
+
+    @if (mode === 'single') {
+      <div class="form-grid">
+        <select [(ngModel)]="singleEntry.type">
+          <option value="expense">Saída</option>
+          <option value="income">Entrada</option>
+        </select>
+        <input type="date" [(ngModel)]="singleEntry.date" />
+        <input type="number" [(ngModel)]="singleEntry.amount" min="0" step="0.01" placeholder="Valor" />
+        <select [(ngModel)]="singleEntry.categoryId" [disabled]="singleEntry.type === 'income'">
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+        <input type="text" [(ngModel)]="singleEntry.description" placeholder="Descrição opcional" />
+      </div>
+    }
+
+    @if (mode === 'recurring') {
+      <div class="form-grid">
+        <input type="text" [(ngModel)]="recurringEntry.label" placeholder="Descrição" />
+        <input type="number" [(ngModel)]="recurringEntry.amount" min="0" step="0.01" placeholder="Valor" />
+        <input type="number" [(ngModel)]="recurringEntry.day" min="1" max="31" placeholder="Dia vencimento" />
+        <select [(ngModel)]="recurringEntry.categoryId">
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    @if (mode === 'installment') {
+      <div class="form-grid">
+        <input type="text" [(ngModel)]="installmentEntry.description" placeholder="Descrição da compra" />
+        <input type="number" [(ngModel)]="installmentEntry.total" min="0" step="0.01" placeholder="Valor total" />
+        <input type="number" [(ngModel)]="installmentEntry.count" min="2" max="36" placeholder="Parcelas" />
+        <input type="date" [(ngModel)]="installmentEntry.startDate" />
+        <select [(ngModel)]="installmentEntry.categoryId">
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    <footer>
+      <button type="button" (click)="submitEntry()">Salvar lançamento</button>
+    </footer>
+  </section>
+
+  @if (editingTransaction) {
+    <section class="card edit-card">
+      <header>
+        <h2>Editar lançamento</h2>
+      </header>
+
+      <div class="form-grid">
+        <input type="date" [(ngModel)]="editDraft.date" />
+        <input type="number" [(ngModel)]="editDraft.amount" min="0" step="0.01" />
+        <select [(ngModel)]="editDraft.categoryId">
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+        <input type="text" [(ngModel)]="editDraft.description" placeholder="Descrição" />
+        @if (editingTransaction.recurrenceId) {
+          <select [(ngModel)]="editScope">
+            <option value="single">Esta ocorrência</option>
+            <option value="series">Série inteira</option>
+          </select>
+        }
+      </div>
+
+      <footer>
+        <button type="button" class="secondary" (click)="editingTransaction = null">Cancelar</button>
+        <button type="button" (click)="saveEdit()">Salvar alterações</button>
+      </footer>
+    </section>
+  }
+
+  <section class="card list-card">
+    <header>
+      <h2>Transações do mês</h2>
+      <p>{{ transactions().length }} itens</p>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Origem</th>
+          <th>Valor</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (transaction of transactions(); track transaction.id) {
+          <tr>
+            <td>{{ transaction.date | date: 'dd/MM' }}</td>
+            <td>{{ transaction.description || '-' }}</td>
+            <td>{{ categoryLabel(transaction.categoryId) }}</td>
+            <td>{{ transaction.source }}</td>
+            <td [class.income]="transaction.amount > 0" [class.expense]="transaction.amount < 0">
+              {{ transaction.amount | currency: 'BRL' }}
+            </td>
+            <td class="actions">
+              <button type="button" class="secondary" (click)="startEdit(transaction)">Editar</button>
+              <button type="button" class="danger" (click)="deleteTransaction(transaction)">Excluir</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</main>
